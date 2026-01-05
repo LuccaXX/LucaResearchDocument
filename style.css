@@ -1,0 +1,152 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* drag only */
+  background-color: #fff;
+  font-family: monospace;
+  height: 100%;
+}
+
+#canvas-container {
+  position: relative;
+  width: 5000px;
+  height: 5000px;
+  top: -700px;   /* Move up */
+  left: -1200px; /* Move left */
+}
+
+#map-container {
+  cursor: grab;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.statement{
+  width: 20px;
+  height: 100%;
+}
+
+.map {
+  position: relative;
+  width: 10000px;
+  height: 10000px;
+}
+
+h1 {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  font-size: 2rem;
+  color: rgb(28, 28, 28)
+}
+
+h2{
+  
+  z-index: 1000;
+  font-size: smaller;
+  color: rgb(28, 28, 28)
+
+}
+
+.item {
+  position: absolute;
+  display: block;
+}
+
+.item img {
+  width: 13%;
+  height: auto;
+  opacity: 0;
+  transform: scale(1) translateY(30px);
+  transition: transform 0,2s ease;
+}
+
+.item img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255,255,255,0.4);
+}
+
+
+a:visited {
+  color: white;
+}
+
+#connections {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5000px;
+  height: 5000px;
+  pointer-events: none; /* IMPORTANT: allow drag through SVG */
+  z-index: 1; /* below your images, so images still hover */
+}
+
+/* Make sure your items are above the SVG */
+.item {
+  position: absolute;
+  display: block;
+  z-index: 2; /* above SVG */
+}
+
+/* Animate the line drawing */
+.animated-line {
+  stroke-dasharray: 1000;  /* length of the line, approximate */
+  stroke-dashoffset: 1000; /* hide the line initially */
+  animation: drawLine 2s forwards, floatLine 2s ease-in-out infinite alternate;
+}
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Optional subtle floating animation for the line */
+@keyframes floatLine {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Keep your existing float animations for images */
+.float1 { animation: fadeInUp 1.2s ease-out forwards, floatBase 2.5s ease-in-out infinite; animation-delay: 0s, 0s; }
+.float2 { animation: fadeInUp 1.2s ease-out forwards, floatBase 3s ease-in-out infinite; animation-delay: 0s, 0.2s; }
+.float3 { animation: fadeInUp 1.2s ease-out forwards, floatBase 3s ease-in-out infinite; animation-delay: 0s, 0,2; }
+
+/* Fade + rise on load */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Floating animation */
+@keyframes floatBase {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.small-img {
+  width: 600px;  /* adjust to your desired size */
+  height: auto;
+
+}
+
+.arrow-img {
+  width: 600px;  /* adjust to your desired size */
+  height: auto;
+
+}
+
+.arrow-img2 {
+  width: 300px;  /* adjust to your desired size */
+  height: auto;
+
+}
+
+#map-container {
+  scroll-behavior: smooth;
+}
